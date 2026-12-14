@@ -1,0 +1,16 @@
+
+apiVersion: batch/v1
+kind: CronJob
+metadata:
+  name: exam-cronjob
+spec:
+  schedule: "*/2 * * * *"
+  jobTemplate:
+    spec:
+      template:
+        spec:
+          containers:
+          - name: cron-container
+            image: busybox:1.36
+            command: ["sh", "-c", "echo Scheduled Kubernetes task executed"]
+          restartPolicy: OnFailure

@@ -1,0 +1,15 @@
+
+apiVersion: batch/v1
+kind: Job
+metadata:
+  name: exam-job
+spec:
+  completions: 1
+  backoffLimit: 2
+  template:
+    spec:
+      containers:
+      - name: exam-container
+        image: busybox:1.36
+        command: ["sh", "-c", "echo Kubernetes Job completed successfully"]
+      restartPolicy: Never
